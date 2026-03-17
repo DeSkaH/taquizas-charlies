@@ -1,0 +1,143 @@
+/* ========================================== */
+/* BOTONES                                    */
+/* ========================================== */
+
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primario::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-primario:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+}
+
+.btn-primario:hover::before {
+    left: 100%;
+}
+
+.btn-primario:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-primario i {
+    font-size: 1.2rem;
+}
+
+.btn-large {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background: white;
+    color: var(--color-dark);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    margin-top: 1.5rem;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp i {
+    font-size: 1.2rem;
+}
+
+/* ========================================== */
+/* TODOS LOS BOTONES DE WHATSAPP EN VERDE     */
+/* ========================================== */
+
+/* 1. Botones "Cotizar Ahora" y "Enviar WhatsApp" (.btn-primario) */
+.btn-primario {
+    background: #25D366 !important; /* Verde WhatsApp */
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3) !important; /* Sombra verde */
+}
+
+.btn-primario:hover {
+    background: #128C7E !important; /* Verde oscuro al pasar el mouse */
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 2. Para asegurarnos de que el icono de WhatsApp adentro sea blanco */
+.btn-primario i {
+    color: #ffffff !important;
+}
+
+/* 3. El recuadro con el número en la sección "Contacto" */
+.contacto-whatsapp i {
+    color: #25D366 !important; /* Pinta el icono del teléfono de verde */
+}
+
+.contacto-whatsapp:hover {
+    border-color: #25D366 !important; /* El borde se pinta verde al pasar el mouse */
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.1) !important;
+}

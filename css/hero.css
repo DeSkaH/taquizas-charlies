@@ -1,0 +1,411 @@
+/* ========================================== */
+/* HERO SECTION - NUEVO DISEÑO MODERNO        */
+/* ========================================== */
+
+.hero-section {
+    position: relative;
+    padding: 8rem 20px 4rem;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #ffffff; /* Fondo blanco limpio */
+}
+
+/* --- Fondos y Animaciones (Orbs) --- */
+.hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: flotar-orb 10s ease-in-out infinite alternate;
+}
+
+.hero-orb--1 {
+    width: 600px; height: 600px;
+    background: #FF6B35; /* Naranja Taquizas */
+    top: -10%; left: -10%;
+}
+
+.hero-orb--2 {
+    width: 400px; height: 400px;
+    background: #F4A261; /* Naranja claro */
+    bottom: -10%; right: -5%;
+    animation-delay: -5s;
+}
+
+.hero-orb--3 {
+    width: 300px; height: 300px;
+    background: #E9C46A; /* Amarillo cálido */
+    top: 40%; left: 40%;
+    opacity: 0.1;
+    animation-delay: -2s;
+}
+
+@keyframes flotar-orb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+/* --- Layout Principal --- */
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* ========================================== */
+/* COLUMNA IZQUIERDA (IMAGEN Y BADGES)        */
+/* ========================================== */
+.columna-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Marco del Logo y Anillos */
+.logo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.logo-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 107, 53, 0.3);
+    animation: girar 30s linear infinite;
+}
+
+.logo-ring--outer {
+    width: 110%; padding-bottom: 110%; /* Círculo perfecto responsivo */
+    border-top-color: #FF6B35;
+}
+
+.logo-ring--inner {
+    width: 100%; padding-bottom: 100%;
+    border-style: solid;
+    border-color: rgba(255, 107, 53, 0.1);
+    animation-direction: reverse;
+    animation-duration: 40s;
+}
+
+@keyframes girar {
+    100% { transform: rotate(360deg); }
+}
+
+.logo-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border: 5px solid white;
+}
+
+.logo-imagen {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.logo-wrapper:hover .logo-imagen {
+    transform: scale(1.05);
+}
+
+/* Badges Flotantes sobre la imagen */
+.foto-badge {
+    position: absolute;
+    background: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #333;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+.foto-badge i { color: #FF6B35; font-size: 1rem; }
+
+.foto-badge--top {
+    top: 10%; right: -10%;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.foto-badge--bottom {
+    bottom: 15%; left: -10%;
+    animation: flotar 4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+/* Badges de píldora abajo de la imagen */
+.hero-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.badge-pill {
+    background: rgba(255, 107, 53, 0.08);
+    color: #FF6B35;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+/* ========================================== */
+/* COLUMNA DERECHA (TEXTOS Y BOTONES)         */
+/* ========================================== */
+
+/* Eslogan */
+.eslogan-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.eslogan-linea-1 {
+    font-size: 2.2rem;
+    color: #555;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.eslogan-linea-2 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #111;
+    line-height: 1.1;
+    margin: 0;
+    font-family: 'Playfair Display', serif; /* Si tienes esta fuente, le da un toque premium */
+}
+
+.eslogan-linea-2 em {
+    color: #FF6B35;
+    font-style: italic;
+}
+
+/* Descripción */
+.servicios-texto {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.texto-disponible {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    color: #FF6B35;
+}
+
+/* Servicios Adicionales (Tags) */
+.servicios-adicionales {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.servicios-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.2rem;
+}
+
+.linea-deco {
+    flex-grow: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.servicios-titulo i {
+    color: #FF6B35;
+}
+
+.servicios-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.stag {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+}
+
+.stag:hover {
+    border-color: #FF6B35;
+    color: #FF6B35;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 107, 53, 0.1);
+}
+
+/* Info del Footer del Hero */
+.hero-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.separador-dot {
+    font-weight: bold;
+    color: #ccc;
+}
+
+.nota-facturacion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nota-facturacion i {
+    color: #FF6B35;
+}
+
+/* ========================================== */
+/* RESPONSIVE (MÓVILES Y TABLETS)             */
+/* ========================================== */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .columna-logo {
+        order: -1; /* Pone la imagen arriba en móviles */
+    }
+
+    .foto-badge--top { right: 0; top: 0; }
+    .foto-badge--bottom { left: 0; bottom: 0; }
+
+    .eslogan-linea-2 { font-size: 3rem; }
+    
+    .servicios-titulo {
+        justify-content: center;
+    }
+    
+    .servicios-tags {
+        justify-content: center;
+    }
+    
+    .hero-footer-info {
+        justify-content: center;
+    }
+}
+
+/* ========================================== */
+/* BANNER DE VIDEO DE ANCHO COMPLETO         */
+/* ========================================== */
+
+
+/* ========================================== */
+/* CONTENEDOR PARA RESPETAR MÁRGENES DE PÁGINA */
+/* ========================================== */
+.contenedor-video-centrado {
+    width: 90%; /* Respeta un margen lateral (deja 5% de espacio en cada orilla) */
+    max-width: 1200px; /* Este suele ser el ancho máximo estándar de las páginas web */
+    margin: 2rem auto; /* EL TRUCO MÁGICO: "auto" a los lados lo centra perfectamente */
+}
+
+/* ========================================== */
+/* CONTENEDOR DE VIDEO FULL-WIDTH (PANTALLA COMPLETA) */
+/* ========================================== */
+.contenedor-video-centrado {
+    width: 100%; /* Ocupa el 100% absoluto de la pantalla */
+    max-width: 100%; /* Quitamos el límite de 1200px */
+    margin: 0; /* Quitamos los márgenes laterales */
+    padding: 0;
+}
+
+/* ========================================== */
+/* EL DISEÑO DEL BANNER MÁS ALTO              */
+/* ========================================== */
+.banner-video-presentacion {
+    width: 100%; 
+    
+    /* EL TRUCO PARA EL ZOOM Y LA ALTURA: Usar 'vh' (Viewport Height) */
+    /* 70vh significa que el video siempre ocupará el 70% de la altura de la pantalla del usuario */
+    height: 70vh; 
+    min-height: 500px; /* Medida de seguridad para que no se aplaste en celulares */
+    
+    border-radius: 0; /* Quitamos las esquinas redondeadas porque ahora toca las orillas de la pantalla */
+    overflow: hidden;
+    background: #000000;
+    position: relative;
+}
+
+.video-promo-bg {
+    width: 100%;
+    height: 100%;
+    
+    /* Vuelve a ser 'cover' para rellenar todo el nuevo espacio vertical y horizontal */
+    object-fit: cover; 
+    object-position: center;
+    pointer-events: none;
+}
+
+/* ========================================== */
+/* TRUCO: CAPA OSCURA PARA DISIMULAR CALIDAD  */
+/* ========================================== */
+.banner-video-presentacion::after {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    /* Esto crea una capa negra semi-transparente (40% de opacidad) */
+    background: rgba(0, 0, 0, 0.4); 
+    pointer-events: none; /* Para que no estorbe */
+}

@@ -1,0 +1,105 @@
+/* ========================================== */
+/* HEADER Y NAVEGACIÓN (Azul Profundo a Juego)*/
+/* ========================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 5%;
+    
+    /* EL COLOR EXACTO DEL FOOTER (Azul muy oscuro) */
+    background: #0d0d1a !important; 
+    
+    border-bottom: 2px solid #ff6b35; /* Mantenemos el detalle naranja */
+    z-index: 1000;
+    transition: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.logo-charlies-real {
+    height: 50px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.menu-categorias {
+    background: transparent;
+    padding: 0;
+}
+
+.lista-categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* --- BOTONES DEL MENÚ --- */
+
+.categoria-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #ffffff; /* Blanco puro para resaltar */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    background: transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+/* INTERACCIÓN: Se pone NARANJA al tocar o pasar el mouse */
+.categoria-link:hover, 
+.categoria-link:active {
+    color: #ffffff !important;
+    background: #ff6b35 !important; /* Naranja Charlie's */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(255, 107, 53, 0.4);
+}
+
+.categoria-link i {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+}
+
+/* BOTÓN DE WHATSAPP (Resalta sobre el azul oscuro) */
+.categoria-link--highlight {
+    background: #25D366 !important;
+    color: white !important;
+}
+
+.categoria-link--highlight:hover,
+.categoria-link--highlight:active {
+    background: #128C7E !important;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+/* --- DISEÑO MÓVIL --- */
+@media (max-width: 968px) {
+    .navbar {
+        flex-direction: column;
+        padding: 0.8rem;
+        gap: 0.8rem;
+    }
+    .logo-charlies-real {
+        height: 40px;
+    }
+    .lista-categorias {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .categoria-link {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+    }
+}

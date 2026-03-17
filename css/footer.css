@@ -1,0 +1,240 @@
+/* ========================================== */
+/* 1. SECCIÓN CONTACTO MODERNA (FONDO BLANCO) */
+/* ========================================== */
+
+.seccion-contacto {
+    background-color: #ffffff !important; /* Forzamos fondo blanco */
+    padding: 80px 5%;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    display: block;
+}
+
+.contacto-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.contacto-badge {
+    color: #ff6b35;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.contacto-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #0d0d1a;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.contacto-desc {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+/* --- GRID DE TARJETAS DE CONTACTO --- */
+.contacto-grid-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.tarjeta-contacto {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.tarjeta-contacto:hover {
+    transform: translateX(10px);
+    border-color: #ff6b35;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.tarjeta-contacto.whatsapp:hover {
+    border-color: #25D366;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ff6b35;
+}
+
+.whatsapp .icon-box { color: #25D366; background: rgba(37, 211, 102, 0.1); }
+
+.text-box span {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.text-box strong {
+    font-size: 1.1rem;
+    color: #0d0d1a;
+}
+
+.btn-whatsapp-full {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 1.2rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+    transition: 0.3s;
+}
+
+.btn-whatsapp-full:hover {
+    background: #128C7E;
+    transform: translateY(-3px);
+}
+
+/* --- TARJETA DE HORARIO --- */
+.horario-card {
+    background: #fbfbfb;
+    padding: 2.5rem;
+    border-radius: 30px;
+    border: 1px solid #f0f0f0;
+}
+
+.horario-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: #0d0d1a;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.lista-premium {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-premium li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.lista-premium li i { color: #25D366; }
+.lista-premium li.alerta i { color: #ff6b35; }
+
+
+/* ========================================== */
+/* 2. FOOTER FINAL (FONDO AZUL PROFUNDO)      */
+/* ========================================== */
+
+.footer-principal {
+    background-color: #0d0d1a !important; 
+    padding: 60px 5% 40px;
+    color: white;
+    width: 100%;
+    display: block;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.logo-footer-centrado {
+    height: 60px; 
+    width: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.footer-eslogan p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+}
+
+.footer-social-box {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.social-btn {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #ff6b35;
+    transform: translateY(-5px);
+}
+
+.footer-legal {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    width: 100%;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ========================================== */
+/* 3. RESPONSIVE (MÓVIL)                      */
+/* ========================================== */
+
+@media (max-width: 968px) {
+    .contacto-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .contacto-info h2 { font-size: 2.2rem; }
+    
+    .seccion-contacto { padding: 50px 5%; }
+}

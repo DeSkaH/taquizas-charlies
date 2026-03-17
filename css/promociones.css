@@ -1,0 +1,496 @@
+/* ========================================== */
+/* PROMOCIONES Y TABS - VERSIÓN ROJO APETITOSO */
+/* ========================================== */
+
+.seccion-promociones {
+    background: #FDF5F2; /* Leve tono rosado para calidez */
+    padding: var(--spacing-xl) 20px;
+}
+
+.promociones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.promo-card {
+    background: #FFFFFF;
+    border: 1px solid #FFE4E0; /* Borde rojo muy claro */
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.promo-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(217,74,61,0.3);
+    box-shadow: 0 20px 30px rgba(217,74,61,0.15);
+}
+
+.promo-card--destacada {
+    border-color: #D94A3D;
+    background: linear-gradient(135deg, rgba(217,74,61,0.05) 0%, #FFFFFF 100%);
+}
+
+.promo-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #D94A3D, #E66A4D);
+    color: white;
+    padding: 0.4rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.promo-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #D94A3D, #E66A4D);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+    color: white;
+    box-shadow: 0 10px 30px rgba(217,74,61,0.3);
+}
+
+.promo-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: #2D2D2D; /* Título oscuro suave */
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+    
+}
+
+.promo-precio {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #D94A3D;
+    margin: 1rem 0;
+}
+
+.promo-features {
+    list-style: none;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.promo-features li {
+    padding: 0.5rem 0;
+    color: #444444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.promo-features i {
+    color: var(--color-success); /* se mantiene verde */
+}
+
+.promo-desc {
+    color: #5A5A5A;
+}
+
+/* Tabs para taquizas */
+.taquizas-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 1rem 2rem;
+    background: #FFFFFF;
+    border: 1px solid #FFD9D4;
+    color: #5A3E3A; /* Marrón rojizo oscuro */
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(217,74,61,0.08);
+    border-color: #D94A3D;
+    color: #3A2A27;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #D94A3D, #E66A4D);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 15px rgba(217,74,61,0.4);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid de menú */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu-card {
+    background: #FFFFFF;
+    border: 1px solid #FFE4E0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    border-color: #D94A3D;
+    box-shadow: 0 10px 20px rgba(217,74,61,0.15);
+}
+
+.menu-card.destacado {
+    border-color: #D94A3D;
+    background: linear-gradient(135deg, rgba(217,74,61,0.05) 0%, #FFFFFF 100%);
+}
+
+.menu-badge {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    background: #F1C40F; /* amarillo dorado (se mantiene) */
+    color: #2D2D2D;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.menu-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: #2D2D2D;
+    letter-spacing: 1px;
+}
+
+.precio {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #D94A3D;
+}
+
+.tipo-servicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    background: #FDF5F2;
+}
+
+.tipo-servicio.solo-entrega {
+    color: #B33C1F; /* rojo oscuro para legibilidad */
+}
+
+.tipo-servicio.con-servicio {
+    color: #2E7D32; /* verde oscuro */
+}
+
+/* Info carnes */
+.info-carnes {
+    background: rgba(217,74,61,0.05);
+    border-left: 4px solid #D94A3D;
+    padding: 1.5rem;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-carnes i {
+    color: #D94A3D;
+    font-size: 1.5rem;
+    margin-top: 0.2rem;
+}
+
+.info-carnes p {
+    color: #3E3E3E;
+    line-height: 1.6;
+}
+
+/* Especiales grid */
+.especiales-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 2rem;
+}
+
+.especial-categoria {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid #FFE4E0;
+    box-shadow: var(--shadow-sm);
+}
+
+.especial-categoria h4 {
+    color: #D94A3D;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: #FDF5F2;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+    background: rgba(217,74,61,0.1);
+}
+
+.item-name {
+    color: #3A2A27;
+}
+
+.item-price {
+    font-weight: 700;
+    color: #D94A3D;
+    font-size: 1.1rem;
+}
+
+/* Carnes disponibles */
+.carnes-disponibles {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid #FFE4E0;
+    box-shadow: var(--shadow-sm);
+}
+
+.carnes-disponibles h4 {
+    color: #2D2D2D; /* se mantiene oscuro */
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.carnes-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.carne-tag {
+    background: rgba(217,74,61,0.1);
+    color: #3A2A27;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(217,74,61,0.2);
+}
+
+.nota-carnes {
+    color: #6B4F4A;
+    font-size: 0.9rem;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Incluye taquiza */
+.incluye-taquiza {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    background: #E8F5E9; /* verde muy claro */
+    border: 1px solid rgba(46,125,50,0.2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.incluye-taquiza h4 {
+    color: #2E7D32;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.incluye-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.incluye-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #3E3E3E;
+}
+
+.incluye-item i {
+    color: #2E7D32;
+}
+
+/* ========================================== */
+/* IMÁGENES DENTRO DE LAS PROMOCIONES         */
+/* ========================================== */
+
+.promo-imagen {
+    width: 100%; /* Obliga a la imagen a tocar los márgenes izquierdo y derecho de la tarjeta */
+    height: 200px; /* Fija una altura exacta para las 3 tarjetas (puedes subir o bajar este número) */
+    
+    /* LA CLAVE: 'cover' rellena todo el recuadro de 100% x 200px sin dejar huecos */
+    object-fit: cover; 
+    
+    border-radius: 12px; /* Esquinas redondeadas */
+    margin: 1.5rem 0; /* Espacio uniforme arriba y abajo */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Sombrita elegante */
+    display: block;
+}
+
+/* ========================================== */
+/* ALINEACIÓN PERFECTA DE TARJETAS Y BOTONES  */
+/* ========================================== */
+
+/* 1. Obligamos a que las 3 cajas blancas se estiren a la misma altura */
+.promociones-grid {
+    align-items: stretch !important;
+}
+
+/* 2. Convertimos cada tarjeta en una columna elástica */
+.promo-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+/* 3. Empujamos MÁGICAMENTE el botón hacia el fondo de la tarjeta */
+.promo-card .btn-whatsapp {
+    margin-top: auto !important;
+}
+
+/* ========================================== */
+/* EFECTO VISOR DE IMÁGENES (LIGHTBOX)        */
+/* ========================================== */
+
+/* 1. Indicamos al usuario que la foto se puede tocar/clickear */
+.promo-imagen {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.promo-imagen:hover {
+    transform: scale(1.03); /* Pequeño zoom al pasar el mouse (solo en PC) */
+}
+
+/* 2. El fondo negro oscuro que cubre toda la pantalla */
+#modal-visor-imagen {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 9999; /* Por encima del menú y de todo */
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.85); /* Fondo negro semitransparente */
+    backdrop-filter: blur(5px); /* Desenfoque elegante de fondo */
+}
+
+/* 3. La foto gigante en el centro */
+.modal-contenido {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 800px; /* Tamaño máximo para que no se vea pixelada en PC */
+    max-height: 80vh; /* Que no se pase de la altura de la pantalla */
+    object-fit: contain; /* Para que la foto se vea COMPLETA y sin recortes */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    animation: zoomEntrada 0.3s ease; /* Animación de aparición */
+}
+
+/* 4. La tachita (X) para cerrar */
+.cerrar-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cerrar-modal:hover {
+    color: #FF6B35; /* Naranja de Taquizas Charlie's al pasar el mouse */
+}
+
+/* 5. Animación para que no aparezca de golpe */
+@keyframes zoomEntrada {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

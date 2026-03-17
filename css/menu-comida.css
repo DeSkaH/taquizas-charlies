@@ -1,0 +1,1209 @@
+/* ============================================================ */
+/* MENÚ COMIDA — Taquizas Charlie's                            */
+/* Estética: Restaurante mexicano de lujo, rojo carmesí        */
+/* Inspiración: Carbón, especias, tradición, apetito           */
+/* ============================================================ */
+
+/* ── Variables de paleta ──────────────────────────────────── */
+:root {
+    --rojo-vivo:      #C8001E;   /* Rojo carmesí principal      */
+    --rojo-profundo:  #8B0000;   /* Vino oscuro de fondo        */
+    --rojo-carbon:    #3D0000;   /* Casi negro con calor        */
+    --rojo-ceniza:    #5A0A0A;   /* Bordes y hover              */
+    --dorado-puro:    #E8B84B;   /* Acento dorado premium       */
+    --dorado-suave:   #C9944A;   /* Dorado terciario            */
+    --dorado-opaco:   rgba(232, 184, 75, 0.15);
+    --blanco-hueso:   #FFF5E6;   /* Texto principal             */
+    --blanco-crema:   #FFE8C8;   /* Texto secundario cálido     */
+    --gris-calido:    rgba(255, 220, 160, 0.55);
+    --sombra-caliente: 0 8px 32px rgba(200, 0, 30, 0.35);
+    --sombra-dorada:   0 0 28px rgba(232, 184, 75, 0.45);
+    --sombra-oscura:   0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Reset limpio para los módulos ───────────────────────── */
+.seccion-extras *,
+.seccion-platillos *,
+.seccion-buffets * {
+    box-sizing: border-box;
+}
+
+/* ============================================================ */
+/* FONDOS DE SECCIÓN                                           */
+/* ============================================================ */
+
+.seccion-extras {
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 40%, rgba(200,0,30,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(139,0,0,0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #1A0000 0%, #120000 100%);
+    padding: var(--spacing-xl) 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.seccion-extras::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 80px,
+            rgba(200, 0, 30, 0.04) 80px,
+            rgba(200, 0, 30, 0.04) 81px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 80px,
+            rgba(200, 0, 30, 0.04) 80px,
+            rgba(200, 0, 30, 0.04) 81px
+        );
+    pointer-events: none;
+}
+
+.seccion-platillos {
+    background:
+        radial-gradient(ellipse 70% 55% at 75% 30%, rgba(139,0,0,0.25) 0%, transparent 60%),
+        linear-gradient(160deg, #0F0000 0%, #1E0505 50%, #0A0000 100%);
+    padding: var(--spacing-xl) 20px;
+    position: relative;
+}
+
+.seccion-platillos::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--dorado-puro), transparent);
+}
+
+.seccion-buffets {
+    background:
+        radial-gradient(ellipse 90% 50% at 50% 100%, rgba(200,0,30,0.2) 0%, transparent 60%),
+        linear-gradient(180deg, #1A0505 0%, #0D0000 100%);
+    padding: var(--spacing-xl) 20px;
+    position: relative;
+}
+
+/* ── Subtítulos y encabezados de sección ─────────────────── */
+.seccion-extras .section-title,
+.seccion-platillos .section-title,
+.seccion-buffets .section-title {
+    color: var(--blanco-hueso);
+    text-shadow: 0 2px 20px rgba(200,0,30,0.5);
+}
+
+.seccion-extras .section-subtitle,
+.seccion-platillos .section-subtitle,
+.seccion-buffets .section-subtitle {
+    color: var(--dorado-puro);
+    letter-spacing: 4px;
+}
+
+.seccion-extras .section-desc,
+.seccion-platillos .section-desc,
+.seccion-buffets .section-desc {
+    color: var(--blanco-crema);
+    opacity: 0.85;
+}
+
+/* ============================================================ */
+/* GRIDS                                                        */
+/* ============================================================ */
+
+.extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.buffets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.platillos-categorias {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* ============================================================ */
+/* TARJETAS PRINCIPALES                                         */
+/* ============================================================ */
+
+.extra-card,
+.buffet-card {
+    background:
+        linear-gradient(145deg, rgba(143, 0, 0, 0.55) 0%, rgba(61, 0, 0, 0.8) 100%);
+    border: 1px solid rgba(232, 184, 75, 0.18);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,200,100,0.06);
+    overflow: hidden;
+}
+
+/* Textura sutil de fondo en las cards */
+.extra-card::before,
+.buffet-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M0 20L20 0L40 20L20 40z'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.extra-card:hover,
+.buffet-card:hover,
+.extra-card:focus-within,
+.buffet-card:focus-within {
+    transform: translateY(-10px) scale(1.01);
+    border-color: var(--dorado-puro);
+    box-shadow:
+        var(--sombra-dorada),
+        var(--sombra-oscura),
+        inset 0 1px 0 rgba(232,184,75,0.15);
+}
+
+.extra-card:active,
+.buffet-card:active {
+    transform: translateY(-4px) scale(1.005);
+}
+
+/* Card destacada */
+.extra-card.destacado,
+.buffet-premium {
+    background:
+        linear-gradient(145deg, rgba(180,20,0,0.55) 0%, rgba(100,0,0,0.85) 100%);
+    border-color: rgba(232, 184, 75, 0.45);
+    box-shadow:
+        0 0 0 1px rgba(232,184,75,0.1),
+        var(--sombra-caliente),
+        var(--sombra-oscura);
+}
+
+/* ── Ícono circular dentro de card ──────────────────────── */
+.extra-icon,
+.buffet-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(232,184,75,0.12) 0%, rgba(200,0,30,0.2) 100%);
+    border: 1.5px solid rgba(232,184,75,0.4);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--dorado-puro);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 20px rgba(232,184,75,0.15);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.extra-card:hover .extra-icon,
+.buffet-card:hover .buffet-icon {
+    box-shadow: 0 0 30px rgba(232,184,75,0.4);
+    transform: rotate(-5deg) scale(1.05);
+}
+
+/* ── Títulos de card ─────────────────────────────────────── */
+.extra-card h4,
+.buffet-card h3 {
+    font-family: var(--font-display);
+    color: var(--dorado-puro);
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 12px rgba(232,184,75,0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* Línea decorativa bajo el título de la card */
+.extra-card h4::after,
+.buffet-card h3::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--dorado-puro), transparent);
+    margin-top: 0.6rem;
+}
+
+/* ── Listas ──────────────────────────────────────────────── */
+.extra-card ul,
+.buffet-incluye ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.extra-card li,
+.buffet-incluye li {
+    padding: 0.75rem 0;
+    color: var(--blanco-crema);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+}
+
+.extra-card li:last-child,
+.buffet-incluye li:last-child {
+    border-bottom: none;
+}
+
+.extra-card:hover li,
+.buffet-card:hover .buffet-incluye li {
+    color: var(--blanco-hueso);
+}
+
+.extra-card li span {
+    color: var(--dorado-puro);
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    margin-left: 1rem;
+}
+
+/* Tick de verificación en buffet */
+.buffet-incluye li::before {
+    content: '✦';
+    color: var(--dorado-puro);
+    font-size: 0.6rem;
+    margin-right: 0.6rem;
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+/* ── Precio individual (nota de descuento) ───────────────── */
+.precio-individual {
+    font-style: italic;
+    color: rgba(255,220,160,0.55) !important;
+    font-size: 0.88rem !important;
+}
+
+/* ── Vitrolero precio ────────────────────────────────────── */
+.precio-vitrolero {
+    color: var(--dorado-puro);
+    font-size: 1.4rem;
+    margin: 1rem 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ── Tags de sabores / opciones / carnes ─────────────────── */
+.sabores-list,
+.opciones-tags,
+.carnes-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.sabor-tag,
+.opciones-tags span,
+.carne-tag {
+    background: rgba(0,0,0,0.3);
+    color: var(--blanco-crema);
+    border: 1px solid rgba(232,184,75,0.25);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.82rem;
+    display: inline-block;
+    transition: all 0.25s ease;
+    cursor: default;
+}
+
+.sabor-tag:hover,
+.opciones-tags span:hover,
+.carne-tag:hover,
+.sabor-tag:active,
+.opciones-tags span:active,
+.carne-tag:active {
+    background: var(--dorado-puro);
+    color: var(--rojo-carbon);
+    border-color: var(--dorado-puro);
+    box-shadow: 0 0 12px rgba(232,184,75,0.5);
+    transform: translateY(-2px);
+}
+
+/* ── Notas / alertas ─────────────────────────────────────── */
+.notas-importantes {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.nota-card {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(232,184,75,0.22);
+    border-left: 4px solid var(--dorado-puro);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    backdrop-filter: blur(4px);
+}
+
+.nota-card i {
+    color: var(--dorado-suave);
+    font-size: 1.4rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+.nota-card.nota-warning {
+    border-left-color: var(--rojo-vivo);
+}
+
+.nota-card.nota-warning i {
+    color: #FF5A5A;
+}
+
+.nota-card strong {
+    color: var(--dorado-puro);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+
+.nota-card div {
+    color: var(--blanco-crema);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* ============================================================ */
+/* SECCIÓN PLATILLOS — Categorías                              */
+/* ============================================================ */
+
+.platillo-categoria {
+    background:
+        linear-gradient(145deg, rgba(120,0,0,0.4) 0%, rgba(40,0,0,0.75) 100%);
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    border: 1px solid rgba(232,184,75,0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ornamento esquina */
+.platillo-categoria::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at top right, rgba(232,184,75,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.categoria-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(232,184,75,0.15);
+    position: relative;
+}
+
+/* Divisor dorado */
+.categoria-header::after {
+    content: '✦';
+    position: absolute;
+    bottom: -0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--dorado-puro);
+    font-size: 0.8rem;
+    background: #160000;
+    padding: 0 0.8rem;
+}
+
+.categoria-header h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--blanco-hueso);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 20px rgba(200,0,30,0.4);
+}
+
+.categoria-header h3 i {
+    color: var(--dorado-puro);
+    filter: drop-shadow(0 0 6px rgba(232,184,75,0.5));
+}
+
+.categoria-sub {
+    color: rgba(255,220,160,0.65);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* ── Platillos grid ──────────────────────────────────────── */
+.platillos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.platillo-card {
+    background:
+        linear-gradient(160deg, rgba(160,10,10,0.35) 0%, rgba(50,0,0,0.7) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid rgba(232,184,75,0.14);
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+.platillo-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(232,184,75,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.platillo-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--dorado-puro);
+    box-shadow: var(--sombra-dorada), var(--sombra-oscura);
+}
+
+.platillo-card:hover::before {
+    opacity: 1;
+}
+
+.platillo-card.premium {
+    border-color: rgba(232,184,75,0.4);
+    background:
+        linear-gradient(145deg, rgba(180,30,10,0.45) 0%, rgba(80,0,0,0.8) 100%);
+    box-shadow:
+        0 0 0 1px rgba(232,184,75,0.08),
+        var(--sombra-caliente);
+}
+
+.platillo-badge {
+    position: absolute;
+    top: -1px; right: 18px;
+    background: linear-gradient(135deg, var(--dorado-puro), var(--dorado-suave));
+    color: var(--rojo-carbon);
+    padding: 0.35rem 1.1rem;
+    border-radius: 0 0 12px 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(232,184,75,0.3);
+}
+
+.platillo-card h4 {
+    color: var(--blanco-hueso);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    line-height: 1.4;
+}
+
+.precio-platillo {
+    color: var(--dorado-puro);
+    font-weight: 700;
+    font-size: 1.35rem;
+    text-shadow: 0 0 10px rgba(232,184,75,0.3);
+}
+
+.precio-promo {
+    color: #7FD47F;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-left: 0.3rem;
+}
+
+.platillo-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.platillo-card li {
+    padding: 0.5rem 0;
+    color: rgba(255,220,160,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+.platillo-card li::before {
+    content: '—';
+    color: var(--dorado-puro);
+    opacity: 0.6;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    margin-top: 0.1rem;
+}
+
+.platillo-card li:last-child {
+    border-bottom: none;
+}
+
+.platillo-options p {
+    color: rgba(255,220,160,0.85);
+    margin-bottom: 0.8rem;
+    line-height: 1.7;
+    font-size: 0.93rem;
+}
+
+.platillo-options strong {
+    color: var(--dorado-puro);
+    font-weight: 700;
+}
+
+/* ── Info banner ─────────────────────────────────────────── */
+.platillo-info {
+    background: rgba(0,0,0,0.3);
+    border-left: 4px solid var(--dorado-puro);
+    padding: 1.2rem 1.8rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255,220,160,0.9);
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+}
+
+.platillo-info i {
+    color: var(--dorado-puro);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* ── Sección promo ───────────────────────────────────────── */
+.promo-section {
+    background:
+        linear-gradient(145deg, rgba(150,0,0,0.5) 0%, rgba(50,0,0,0.85) 100%);
+    border-color: rgba(232,184,75,0.3) !important;
+}
+
+.promo-precios-grandes {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.promo-big {
+    text-align: center;
+    color: rgba(255,220,160,0.85);
+    font-size: 1rem;
+}
+
+.promo-big span {
+    display: block;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--dorado-puro);
+    margin-top: 0.3rem;
+    text-shadow: 0 0 20px rgba(232,184,75,0.35);
+    letter-spacing: 1px;
+}
+
+/* ── Opciones grid ───────────────────────────────────────── */
+.menu-opciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+.opcion-card {
+    background: rgba(0,0,0,0.3);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(232,184,75,0.1);
+    border-left: 3px solid rgba(232,184,75,0.4);
+    transition: all 0.3s ease;
+}
+
+.opcion-card:hover,
+.opcion-card:active {
+    background: rgba(200,0,30,0.18);
+    border-left-color: var(--dorado-puro);
+    border-color: rgba(232,184,75,0.3);
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.opcion-card h4 {
+    color: var(--blanco-hueso);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.opcion-card p {
+    color: rgba(255,220,160,0.7);
+    font-size: 0.87rem;
+    line-height: 1.5;
+}
+
+.opcion-card.full-width {
+    grid-column: 1 / -1;
+    border-left-color: var(--rojo-vivo);
+}
+
+/* ── Otras opciones ──────────────────────────────────────── */
+.otras-opciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.opcion-simple {
+    background:
+        linear-gradient(135deg, rgba(120,5,5,0.35) 0%, rgba(30,0,0,0.6) 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--rojo-vivo);
+    border: 1px solid rgba(232,184,75,0.1);
+    border-left: 4px solid var(--rojo-vivo);
+    transition: all 0.3s ease;
+}
+
+.opcion-simple:hover,
+.opcion-simple:active {
+    border-left-color: var(--dorado-puro);
+    border-color: rgba(232,184,75,0.25);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transform: translateY(-3px);
+}
+
+.opcion-simple h4 {
+    color: var(--blanco-hueso);
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.opcion-simple h4 span {
+    color: var(--dorado-puro);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.opcion-simple p {
+    color: rgba(255,220,160,0.75);
+    font-size: 0.88rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+}
+
+.opcion-simple small {
+    color: rgba(255,200,130,0.5);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.3rem;
+}
+
+.opcion-simple.destacada {
+    border-left-color: var(--dorado-puro);
+    background:
+        linear-gradient(135deg, rgba(180,80,0,0.22) 0%, rgba(50,10,0,0.7) 100%);
+}
+
+/* ============================================================ */
+/* BUFFETS                                                      */
+/* ============================================================ */
+
+.buffet-badge {
+    position: absolute;
+    top: -1px; right: 18px;
+    background: linear-gradient(135deg, var(--dorado-puro), var(--dorado-suave));
+    color: var(--rojo-carbon);
+    padding: 0.4rem 1.5rem;
+    border-radius: 0 0 14px 14px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 14px rgba(232,184,75,0.35);
+}
+
+.buffet-precio {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--dorado-puro);
+    margin: 1rem 0 0.3rem;
+    text-shadow: 0 0 20px rgba(232,184,75,0.3);
+    letter-spacing: -1px;
+}
+
+.buffet-precio span {
+    font-size: 1rem;
+    color: rgba(255,220,160,0.55);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.buffet-minimo {
+    color: rgba(255,200,130,0.55);
+    margin-bottom: 1.5rem;
+    font-size: 0.88rem;
+}
+
+.buffet-incluye h4,
+.buffet-opciones h4 {
+    color: var(--dorado-suave);
+    margin: 1.5rem 0 0.8rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.buffet-nota {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(232,184,75,0.1);
+    color: rgba(255,220,160,0.6);
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.buffet-nota i {
+    color: var(--dorado-puro);
+    opacity: 0.7;
+}
+
+/* ============================================================ */
+/* TAQUIZAS — Carnes especiales                                */
+/* ============================================================ */
+
+.info-carnes {
+    background: rgba(0,0,0,0.3);
+    border-left: 4px solid var(--rojo-vivo);
+    padding: 1.4rem 1.8rem;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: inset 4px 0 0 var(--rojo-vivo);
+}
+
+.info-carnes i {
+    color: var(--rojo-vivo);
+    font-size: 1.4rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.info-carnes p {
+    color: rgba(255,220,160,0.9);
+    line-height: 1.65;
+    font-size: 0.95rem;
+}
+
+/* ── Especialidades ──────────────────────────────────────── */
+.especiales-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 2rem;
+}
+
+.especial-categoria {
+    background:
+        linear-gradient(145deg, rgba(120,0,0,0.4) 0%, rgba(40,0,0,0.75) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid rgba(232,184,75,0.12);
+}
+
+.especial-categoria h4 {
+    color: var(--dorado-puro);
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(232,184,75,0.15);
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.25s ease;
+}
+
+.menu-item:hover {
+    background: rgba(200,0,30,0.2);
+    border-color: rgba(232,184,75,0.2);
+    padding-left: 1.3rem;
+}
+
+.item-name {
+    color: var(--blanco-crema);
+    font-size: 0.92rem;
+}
+
+.item-price {
+    font-weight: 700;
+    color: var(--dorado-puro);
+    font-size: 1.05rem;
+    white-space: nowrap;
+    margin-left: 1rem;
+}
+
+.menu-item.destacado-item {
+    border-color: rgba(232,184,75,0.25);
+    background: rgba(200,0,30,0.15);
+}
+
+.menu-item.destacado-item .item-name {
+    color: var(--blanco-hueso);
+}
+
+/* ── Carnes disponibles ──────────────────────────────────── */
+.carnes-disponibles {
+    max-width: 1000px;
+    margin: 0 auto;
+    background:
+        linear-gradient(145deg, rgba(80,0,0,0.5) 0%, rgba(20,0,0,0.75) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid rgba(232,184,75,0.15);
+}
+
+.carnes-disponibles h4 {
+    color: var(--dorado-suave);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nota-carnes {
+    color: rgba(255,200,130,0.5);
+    font-size: 0.85rem;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* ── Incluye taquiza ─────────────────────────────────────── */
+.incluye-taquiza {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    background:
+        linear-gradient(135deg, rgba(0,80,50,0.15) 0%, rgba(0,40,25,0.3) 100%);
+    border: 1px solid rgba(0,184,148,0.2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.incluye-taquiza::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,184,148,0.6), transparent);
+}
+
+.incluye-taquiza h4 {
+    color: #00D4A8;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+    text-shadow: 0 0 10px rgba(0,212,168,0.3);
+}
+
+.incluye-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+}
+
+.incluye-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,240,210,0.9);
+    font-size: 0.92rem;
+}
+
+.incluye-item i {
+    color: #00D4A8;
+    font-size: 0.85rem;
+    filter: drop-shadow(0 0 4px rgba(0,212,168,0.4));
+}
+
+/* ============================================================ */
+/* SECCION TAQUIZAS (fondo de la sección contenedora)         */
+/* ============================================================ */
+
+.seccion-taquizas {
+    background:
+        radial-gradient(ellipse 60% 40% at 30% 50%, rgba(200,0,30,0.12) 0%, transparent 60%),
+        linear-gradient(180deg, #100000 0%, #0A0000 100%);
+    padding: var(--spacing-xl) 20px;
+    position: relative;
+}
+
+/* ============================================================ */
+/* RESPONSIVE                                                   */
+/* ============================================================ */
+
+@media (max-width: 768px) {
+    .platillo-categoria {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .extra-card,
+    .buffet-card {
+        padding: 1.8rem 1.4rem;
+    }
+
+    .buffet-precio {
+        font-size: 2.6rem;
+    }
+
+    .promo-precios-grandes {
+        gap: 1.5rem;
+    }
+
+    .otras-opciones-grid,
+    .menu-opciones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .opcion-card.full-width {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .extra-card h4,
+    .buffet-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    .item-price {
+        margin-left: 0;
+    }
+}
+
+/* ============================================================ */
+/* IMÁGENES DE PLATILLOS Y BUFFETS                              */
+/* ============================================================ */
+
+.imagen-platillo-contenedor {
+    width: 100%;
+    height: 220px; /* Altura uniforme para que todas las cajas se vean parejas */
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-md);
+    overflow: hidden; /* Oculta lo que se salga de la caja */
+    border: 1px solid rgba(232, 184, 75, 0.4); /* Borde dorado sutil */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5); /* Sombra oscura para dar profundidad */
+    position: relative;
+}
+
+/* Un ligero degradado oscuro encima de la foto para que no desentone con lo oscuro del fondo */
+.imagen-platillo-contenedor::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(20,0,0,0.4) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.imagen-platillo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la foto perfectamente sin apachurrarla */
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Efecto premium: La foto hace un zoom suave cuando pasas el mouse por la tarjeta */
+.platillo-card:hover .imagen-platillo,
+.buffet-card:hover .imagen-platillo {
+    transform: scale(1.08);
+}
+
+/* ============================================
+   ESTILOS PARA EL COLLAGE DE TAQUIZAS
+   ============================================ */
+
+.taquizas-collage {
+    /* 👇 LA SOLUCIÓN: Empuja todo el bloque blanco hacia abajo 👇 */
+    margin-top: 4rem; 
+    
+    /* 👇 Ajustamos el relleno: 2rem arriba, 0 lados, 4rem abajo 👇 */
+    padding: 2rem 0 4rem 0; 
+    
+    background-color: #fcfbfb;   /* aqui se cambia el fondo del collage */
+    width: 100%;
+    margin-bottom: 3rem; 
+}
+
+.collage-container {
+    display: grid;
+    /* Crear una cuadrícula donde las columnas se ajustan solas, 
+       con un tamaño mínimo de 250px cada una */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px; /* Espacio limpio entre las fotos */
+    max-width: 1200px; /* Ancho máximo para que no se desparrame en pantallas gigantes */
+    margin: 0 auto; /* Centrar el contenedor */
+    padding: 0 20px; /* Colchón lateral para que no toque los bordes en móvil */
+}
+
+.collage-item {
+    position: relative;
+    overflow: hidden; /* Importante para que la imagen no se salga en el hover */
+    border-radius: 8px; /* Bordes suaves profesionales */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra sutil para dar profundidad */
+    /* Mantener una relación de aspecto cuadrada perfecta para el collage */
+    aspect-ratio: 1 / 1; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto Hover Profesional */
+.collage-item:hover {
+    transform: translateY(-5px); /* Se levanta un poco */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2); /* La sombra crece */
+    z-index: 1; /* Asegura que la sombra se vea sobre los vecinos */
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    /* Truco clave: hace que la imagen cubra todo el cuadrado sin deformarse, 
+       cortando los excesos */
+    object-fit: cover; 
+    object-position: center; /* Centra el recorte */
+    display: block;
+    transition: transform 0.5s ease; /* Transición suave para el zoom */
+}
+
+/* Zoom suave en la imagen al pasar el mouse por el contenedor */
+.collage-item:hover img {
+    transform: scale(1.1); /* Zoom del 10% */
+}
+
+/* ============================================
+   AJUSTES RESPONSIVOS (MEDIA QUERIES)
+   ============================================ */
+
+/* En tablets y móviles grandes, forzamos 2 columnas si auto-fit no lo hace */
+@media (max-width: 768px) {
+    .collage-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px; /* Menos espacio en móvil */
+    }
+    .taquizas-collage {
+        padding: 2rem 0;
+    }
+}
+
+/* En móviles pequeños, una sola columna para que las fotos se aprecien */
+@media (max-width: 480px) {
+    .collage-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================== */
+/* IMÁGENES DE LA SECCIÓN DE EXTRAS           */
+/* ========================================== */
+
+.extra-imagen {
+    width: 100%; /* Ocupa todo el ancho interior de la tarjeta */
+    height: 180px; /* Altura fija para que las 3 fotos se vean parejas */
+    object-fit: cover; /* Rellena el marco perfectamente sin deformarse */
+    border-radius: 10px; /* Bordes redondeaditos */
+    margin: 1rem 0 1.5rem 0; /* Espacio arriba y abajo de la foto */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Sombra elegante */
+    display: block;
+}
