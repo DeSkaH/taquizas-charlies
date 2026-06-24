@@ -1,0 +1,23 @@
+/* El contenedor principal de toda la sección */
+.seccion-especial-extras {
+    background: linear-gradient(135px, #fff5f6 0%, #f0f9ff 100%); /* Un degradado suave rosa a azul */
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+/* El título que abarca ambos servicios */
+.titulo-servicios-eventos {
+    font-family: 'Playfair Display', serif;
+    color: #333;
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+/* El flexbox para poner las dos tarjetas juntas */
+.contenedor-flex-extras {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Para que en celular se pongan uno abajo del otro */
+}

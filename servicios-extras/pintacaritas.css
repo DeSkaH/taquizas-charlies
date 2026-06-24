@@ -1,0 +1,14 @@
+.card-pintacaritas {
+    background: white;
+    border-radius: 30px;
+    border-bottom: 8px solid #ec4899; /* Rosa vibrante */
+    padding: 30px;
+    width: 350px;
+    box-shadow: 0 15px 35px rgba(236, 72, 153, 0.1);
+}
+
+.card-pintacaritas h3 {
+    color: #be185d;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+}
